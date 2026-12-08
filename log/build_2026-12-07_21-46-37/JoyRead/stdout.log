@@ -1,0 +1,20 @@
+running develop
+running egg_info
+creating JoyRead.egg-info
+writing JoyRead.egg-info/PKG-INFO
+writing dependency_links to JoyRead.egg-info/dependency_links.txt
+writing requirements to JoyRead.egg-info/requires.txt
+writing top-level names to JoyRead.egg-info/top_level.txt
+writing manifest file 'JoyRead.egg-info/SOURCES.txt'
+reading manifest file 'JoyRead.egg-info/SOURCES.txt'
+writing manifest file 'JoyRead.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/wyx/robot/install/JoyRead/lib/python3.12/site-packages/JoyRead.egg-link (link to .)
+
+Installed /home/wyx/robot/build/JoyRead
+running symlink_data
+creating /home/wyx/robot/install/JoyRead/share/ament_index
+creating /home/wyx/robot/install/JoyRead/share/ament_index/resource_index
+creating /home/wyx/robot/install/JoyRead/share/ament_index/resource_index/packages
+symbolically linking /home/wyx/robot/build/JoyRead/resource/JoyRead -> /home/wyx/robot/install/JoyRead/share/ament_index/resource_index/packages
+symbolically linking /home/wyx/robot/build/JoyRead/package.xml -> /home/wyx/robot/install/JoyRead/share/JoyRead

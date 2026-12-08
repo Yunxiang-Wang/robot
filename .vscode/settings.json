@@ -1,0 +1,27 @@
+{
+    "markdown.preview.scrollPreviewWithEditor": true,
+    "markdown.preview.scrollEditorWithPreview": true,
+    "markdown.suggest.paths.enabled": true,
+    "markdown.validate.enabled": true,
+
+    "terminal.integrated.env.linux": {
+    "PYTHONPATH": "${workspaceFolder}:${workspaceFolder}/myenv/lib/python3.12/site-packages:${env:PYTHONPATH}"
+    },
+
+    "terminal.integrated.profiles.linux": {
+        "activate-pyenv": {
+            "path": "bash",//-c表示bash后面跟着字符串的指令
+            // "args": ["-c", "source myenv/bin/activate"]
+            "args": [
+                "-c",
+                // 1. 进工作目录并 source ROS 环境
+                // 2. 把 myenv 的 site-packages 追加进 PYTHONPATH（colcon/ros2 run 用的是 /usr/bin/python3）
+                // 3. 再启动交互式 bash
+                "cd ~/robot && source install/setup.bash  && bash"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.linux": "activate-pyenv"
+    
+
+}

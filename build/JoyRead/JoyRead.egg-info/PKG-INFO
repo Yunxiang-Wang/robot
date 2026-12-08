@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: JoyRead
+Version: 0.0.0
+Summary: TODO: Package description
+Maintainer: wyx
+Maintainer-email: 82608711@qq.com
+License: Apache-2.0
+Provides-Extra: test

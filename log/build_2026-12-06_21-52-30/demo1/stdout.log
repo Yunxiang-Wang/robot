@@ -1,0 +1,35 @@
+running egg_info
+creating ../../build/demo1/demo1.egg-info
+writing ../../build/demo1/demo1.egg-info/PKG-INFO
+writing dependency_links to ../../build/demo1/demo1.egg-info/dependency_links.txt
+writing entry points to ../../build/demo1/demo1.egg-info/entry_points.txt
+writing requirements to ../../build/demo1/demo1.egg-info/requires.txt
+writing top-level names to ../../build/demo1/demo1.egg-info/top_level.txt
+writing manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+reading manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+writing manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/wyx/robot/build/demo1/build
+creating /home/wyx/robot/build/demo1/build/lib
+creating /home/wyx/robot/build/demo1/build/lib/demo1
+copying demo1/__init__.py -> /home/wyx/robot/build/demo1/build/lib/demo1
+copying demo1/read_joy.py -> /home/wyx/robot/build/demo1/build/lib/demo1
+running install
+running install_lib
+creating /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+copying /home/wyx/robot/build/demo1/build/lib/demo1/__init__.py -> /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+copying /home/wyx/robot/build/demo1/build/lib/demo1/read_joy.py -> /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+byte-compiling /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1/read_joy.py to read_joy.cpython-312.pyc
+running install_data
+creating /home/wyx/robot/install/demo1/share/ament_index
+creating /home/wyx/robot/install/demo1/share/ament_index/resource_index
+creating /home/wyx/robot/install/demo1/share/ament_index/resource_index/packages
+copying resource/demo1 -> /home/wyx/robot/install/demo1/share/ament_index/resource_index/packages
+copying package.xml -> /home/wyx/robot/install/demo1/share/demo1
+running install_egg_info
+Copying ../../build/demo1/demo1.egg-info to /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1-0.0.0-py3.12.egg-info
+running install_scripts
+Installing read_node script to /home/wyx/robot/install/demo1/lib/demo1
+writing list of installed files to '/home/wyx/robot/build/demo1/install.log'

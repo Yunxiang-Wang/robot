@@ -1,0 +1,37 @@
+[1.073s] Invoking command in '/home/wyx/robot/src/demo1': CONDA_PROMPT_MODIFIER=(base) PS1=(myenv) (base) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/demo1/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/demo1/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/demo1 build --build-base /home/wyx/robot/build/demo1/build install --record /home/wyx/robot/build/demo1/install.log --install-scripts $base/lib/demo1 --single-version-externally-managed install_data
+[1.445s] running egg_info
+[1.445s] creating ../../build/demo1/demo1.egg-info
+[1.468s] writing ../../build/demo1/demo1.egg-info/PKG-INFO
+[1.469s] writing dependency_links to ../../build/demo1/demo1.egg-info/dependency_links.txt
+[1.469s] writing entry points to ../../build/demo1/demo1.egg-info/entry_points.txt
+[1.469s] writing requirements to ../../build/demo1/demo1.egg-info/requires.txt
+[1.470s] writing top-level names to ../../build/demo1/demo1.egg-info/top_level.txt
+[1.470s] writing manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+[1.521s] reading manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+[1.522s] writing manifest file '../../build/demo1/demo1.egg-info/SOURCES.txt'
+[1.523s] running build
+[1.523s] running build_py
+[1.523s] creating /home/wyx/robot/build/demo1/build
+[1.523s] creating /home/wyx/robot/build/demo1/build/lib
+[1.524s] creating /home/wyx/robot/build/demo1/build/lib/demo1
+[1.524s] copying demo1/__init__.py -> /home/wyx/robot/build/demo1/build/lib/demo1
+[1.524s] copying demo1/read_joy.py -> /home/wyx/robot/build/demo1/build/lib/demo1
+[1.525s] running install
+[1.533s] running install_lib
+[1.559s] creating /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+[1.559s] copying /home/wyx/robot/build/demo1/build/lib/demo1/__init__.py -> /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+[1.559s] copying /home/wyx/robot/build/demo1/build/lib/demo1/read_joy.py -> /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1
+[1.560s] byte-compiling /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1/__init__.py to __init__.cpython-312.pyc
+[1.560s] byte-compiling /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1/read_joy.py to read_joy.cpython-312.pyc
+[1.561s] running install_data
+[1.561s] creating /home/wyx/robot/install/demo1/share/ament_index
+[1.561s] creating /home/wyx/robot/install/demo1/share/ament_index/resource_index
+[1.562s] creating /home/wyx/robot/install/demo1/share/ament_index/resource_index/packages
+[1.563s] copying resource/demo1 -> /home/wyx/robot/install/demo1/share/ament_index/resource_index/packages
+[1.563s] copying package.xml -> /home/wyx/robot/install/demo1/share/demo1
+[1.563s] running install_egg_info
+[1.593s] Copying ../../build/demo1/demo1.egg-info to /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1-0.0.0-py3.12.egg-info
+[1.596s] running install_scripts
+[1.762s] Installing read_node script to /home/wyx/robot/install/demo1/lib/demo1
+[1.763s] writing list of installed files to '/home/wyx/robot/build/demo1/install.log'
+[1.799s] Invoked command in '/home/wyx/robot/src/demo1' returned '0': CONDA_PROMPT_MODIFIER=(base) PS1=(myenv) (base) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/demo1/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/demo1/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/demo1 build --build-base /home/wyx/robot/build/demo1/build install --record /home/wyx/robot/build/demo1/install.log --install-scripts $base/lib/demo1 --single-version-externally-managed install_data

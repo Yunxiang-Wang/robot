@@ -1,0 +1,19 @@
+[1.719s] Invoking command in '/home/wyx/robot/build/JoyRead': CONDA_PROMPT_MODIFIER=(base) PS1=(myenv) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/JoyRead/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/JoyRead/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/JoyRead/build --no-deps symlink_data
+[1.895s] /usr/lib/python3/dist-packages/setuptools/_distutils/dist.py:265: UserWarning: Unknown distribution option: 'option'
+[1.895s]   warnings.warn(msg)
+[2.144s] running develop
+[2.372s] running egg_info
+[2.400s] writing JoyRead.egg-info/PKG-INFO
+[2.401s] writing dependency_links to JoyRead.egg-info/dependency_links.txt
+[2.401s] writing entry points to JoyRead.egg-info/entry_points.txt
+[2.401s] writing requirements to JoyRead.egg-info/requires.txt
+[2.402s] writing top-level names to JoyRead.egg-info/top_level.txt
+[2.445s] reading manifest file 'JoyRead.egg-info/SOURCES.txt'
+[2.446s] writing manifest file 'JoyRead.egg-info/SOURCES.txt'
+[2.470s] running build_ext
+[2.471s] Creating /home/wyx/robot/install/JoyRead/lib/python3.12/site-packages/JoyRead.egg-link (link to .)
+[2.472s] Installing read_node script to /home/wyx/robot/install/JoyRead/lib/JoyRead
+[2.473s] 
+[2.473s] Installed /home/wyx/robot/build/JoyRead
+[2.473s] running symlink_data
+[2.556s] Invoked command in '/home/wyx/robot/build/JoyRead' returned '0': CONDA_PROMPT_MODIFIER=(base) PS1=(myenv) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/JoyRead/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/JoyRead/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/JoyRead/build --no-deps symlink_data

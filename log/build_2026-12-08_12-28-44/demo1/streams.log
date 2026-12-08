@@ -1,0 +1,17 @@
+[2.457s] Invoking command in '/home/wyx/robot/build/demo1': PS1=(myenv) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/demo1/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/demo1/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/demo1/build --no-deps symlink_data
+[3.023s] running develop
+[3.424s] running egg_info
+[3.531s] writing demo1.egg-info/PKG-INFO
+[3.532s] writing dependency_links to demo1.egg-info/dependency_links.txt
+[3.533s] writing entry points to demo1.egg-info/entry_points.txt
+[3.533s] writing requirements to demo1.egg-info/requires.txt
+[3.552s] writing top-level names to demo1.egg-info/top_level.txt
+[3.630s] reading manifest file 'demo1.egg-info/SOURCES.txt'
+[3.632s] writing manifest file 'demo1.egg-info/SOURCES.txt'
+[3.677s] running build_ext
+[3.678s] Creating /home/wyx/robot/install/demo1/lib/python3.12/site-packages/demo1.egg-link (link to .)
+[3.679s] Installing read_node script to /home/wyx/robot/install/demo1/lib/demo1
+[3.680s] 
+[3.681s] Installed /home/wyx/robot/build/demo1
+[3.681s] running symlink_data
+[3.761s] Invoked command in '/home/wyx/robot/build/demo1' returned '0': PS1=(myenv) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/wyx/robot/build/demo1/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/demo1/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(myenv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/demo1/build --no-deps symlink_data
