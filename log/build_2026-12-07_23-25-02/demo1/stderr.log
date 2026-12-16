@@ -1,2 +1,0 @@
-/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py:265: UserWarning: Unknown distribution option: 'option'
-  warnings.warn(msg)

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>robot_control</name>
+  <version>0.0.0</version>
+  <description>A2D 机器人的控制逻辑与编码器驱动</description>
+  <maintainer email="82608711@qq.com">wyx</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <!-- URDF/rviz 从这里取，单向依赖：控制包依赖描述包，绝不反向 -->
+  <exec_depend>a2d_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <!-- 仿真/手动指令源 -->
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+
+  <!-- 摇杆遥操作（teleop.launch.py 会启动 JoyRead 的 read_node） -->
+  <exec_depend>JoyRead</exec_depend>
+  <exec_depend>python3-websockets</exec_depend>
+
+  <!-- ros2_control（真机或 GenericSystem 仿真都需要） -->
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>forward_command_controller</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>ros2_control</exec_depend>
+
+  <!-- serial 后端的可选依赖：rosdep 会自动装 python3-serial -->
+  <exec_depend>python3-serial</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

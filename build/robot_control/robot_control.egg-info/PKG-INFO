@@ -1,0 +1,13 @@
+Metadata-Version: 2.1
+Name: robot-control
+Version: 0.0.0
+Summary: A2D 机器人的控制逻辑与编码器驱动
+Home-page: UNKNOWN
+Maintainer: wyx
+Maintainer-email: 82608711@qq.com
+License: Apache-2.0
+Platform: UNKNOWN
+Provides-Extra: test
+
+UNKNOWN
+

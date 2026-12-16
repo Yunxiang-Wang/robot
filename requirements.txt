@@ -1,2 +1,8 @@
 pyyaml
 websockets
+attrs
+ikpy
+numpy
+websockets
+
+# sudo apt install -y ros-humble-ros2-control ros-humble-ros2-controllers ros-humble-joint-state-publisher-gui

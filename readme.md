@@ -1,5 +1,13 @@
 # 教程
+sudo apt install ros-jazzy-ros2-control ros-jazzy-ros2-controllers
+sudo apt install ros-jazzy-rqt-joint-trajectory-controller
+
+
+ros2 param set /arm_teleop speed_scale 0.3
+
+
 ## 手柄配置
+`sudo apt install ros-${ROS_DISTRO}-joint-state-publisher ros-${ROS_DISTRO}-joint-state-publisher-gui`安装state_publisher
 本机内运行`joy_client.py`
 wsl通过`websockets`接收数据
 ## 关闭condaconda config --set auto_activate_base false
@@ -30,6 +38,34 @@ python编译直接链接，也就是src的代码和install的代码同步
 查看话题的输出频率`ros2 topic hz /cmd_vel`
 
 
+你的意思是我现在的系统就是从joint_commands获取到的指令直接写到了jointstate，如果使用gazebo的情况下，gazebo会根据仿真情况从joint_commands计算jointstate，但是他们两个不一定相等对吧
+如果使用真机就是命令发送给真机，然后从真机读取jointstate
+`共同的骨架是：/joint_states 永远是 joint_state_broadcaster 从 state_interface 读出来发的，三种情况只有"谁在往 state_interface 写"不同。`
 
 
+
+
+话题/joy的数据sensor_msgs/JointState类型
+
+'def json_to_joy(json_str):
+    d = json_str
+    msg = Joy()
+    # 按你现在的顺序填充 axes
+    msg.axes = [
+        d["left_col"],
+        d["left_line"],
+        d["right_col"],
+        d["right_line"],
+    ]
+    msg.buttons = [
+        d["A"],
+        d["B"],
+        d["X"],
+        d["Y"],
+        d["L1"],
+        d["R1"],
+        d["L2"],
+        d["R2"],
+    ]
+    return msg'
 

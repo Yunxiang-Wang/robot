@@ -1,0 +1,74 @@
+digraph G {
+node [shape=box];
+"base_link" [label="base_link"];
+"waist_lift_link" [label="waist_lift_link"];
+"waist_pitch_link" [label="waist_pitch_link"];
+"head_yaw_link" [label="head_yaw_link"];
+"head_pitch_link" [label="head_pitch_link"];
+"arm_base_link" [label="arm_base_link"];
+"arm_left_base_link" [label="arm_left_base_link"];
+"arm_left_link1" [label="arm_left_link1"];
+"arm_left_link2" [label="arm_left_link2"];
+"arm_left_link3" [label="arm_left_link3"];
+"arm_left_link4" [label="arm_left_link4"];
+"arm_left_link5" [label="arm_left_link5"];
+"arm_left_link6" [label="arm_left_link6"];
+"arm_left_link7" [label="arm_left_link7"];
+"hand_left_base_link" [label="hand_left_base_link"];
+"arm_right_base_link" [label="arm_right_base_link"];
+"arm_right_link1" [label="arm_right_link1"];
+"arm_right_link2" [label="arm_right_link2"];
+"arm_right_link3" [label="arm_right_link3"];
+"arm_right_link4" [label="arm_right_link4"];
+"arm_right_link5" [label="arm_right_link5"];
+"arm_right_link6" [label="arm_right_link6"];
+"arm_right_link7" [label="arm_right_link7"];
+"hand_right_base_link" [label="hand_right_base_link"];
+node [shape=ellipse, color=blue, fontcolor=blue];
+"base_link" -> "idx01_waist_lift_joint" [label="xyz: 0 0 0.3485 \nrpy: 0 -0 0"]
+"idx01_waist_lift_joint" -> "waist_lift_link"
+"waist_lift_link" -> "idx02_waist_pitch_joint" [label="xyz: 0.131 0 0 \nrpy: -1.5708 -0 0"]
+"idx02_waist_pitch_joint" -> "waist_pitch_link"
+"waist_pitch_link" -> "idx03_head_yaw_joint" [label="xyz: 0 -0.441 0 \nrpy: 1.5708 -0 0"]
+"idx03_head_yaw_joint" -> "head_yaw_link"
+"head_yaw_link" -> "idx04_head_pitch_joint" [label="xyz: 0.050238 0 0.060065 \nrpy: -1.5708 -0 0"]
+"idx04_head_pitch_joint" -> "head_pitch_link"
+"waist_pitch_link" -> "idx99_arm_base_joint" [label="xyz: 0 -0.305 0 \nrpy: 1.5708 -0 0"]
+"idx99_arm_base_joint" -> "arm_base_link"
+"arm_base_link" -> "arm_left_base_joint" [label="xyz: 0 0.025 0 \nrpy: -1.5708 -0 0"]
+"arm_left_base_joint" -> "arm_left_base_link"
+"arm_left_base_link" -> "idx05_left_arm_joint1" [label="xyz: 0 0 0.1859 \nrpy: 0 -0 0"]
+"idx05_left_arm_joint1" -> "arm_left_link1"
+"arm_left_link1" -> "idx06_left_arm_joint2" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 1.5708"]
+"idx06_left_arm_joint2" -> "arm_left_link2"
+"arm_left_link2" -> "idx07_left_arm_joint3" [label="xyz: 0 -0.305 0 \nrpy: 0 1.5708 4.71239"]
+"idx07_left_arm_joint3" -> "arm_left_link3"
+"arm_left_link3" -> "idx08_left_arm_joint4" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 3.14159"]
+"idx08_left_arm_joint4" -> "arm_left_link4"
+"arm_left_link4" -> "idx09_left_arm_joint5" [label="xyz: 0 -0.1975 0 \nrpy: -1.5708 -0 -3.14159"]
+"idx09_left_arm_joint5" -> "arm_left_link5"
+"arm_left_link5" -> "idx10_left_arm_joint6" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 0"]
+"idx10_left_arm_joint6" -> "arm_left_link6"
+"arm_left_link6" -> "idx11_left_arm_joint7" [label="xyz: 0 -0.1805 0 \nrpy: 1.5708 -0 0"]
+"idx11_left_arm_joint7" -> "arm_left_link7"
+"arm_left_link7" -> "left_hand_joint" [label="xyz: 0 0 0 \nrpy: 0 -0 -0.5236"]
+"left_hand_joint" -> "hand_left_base_link"
+"arm_base_link" -> "arm_right_base_joint" [label="xyz: 0 -0.025 0 \nrpy: -1.57079 -2.65359e-06 3.14159"]
+"arm_right_base_joint" -> "arm_right_base_link"
+"arm_right_base_link" -> "idx12_right_arm_joint1" [label="xyz: 0 0 0.188 \nrpy: 0 -0 0"]
+"idx12_right_arm_joint1" -> "arm_right_link1"
+"arm_right_link1" -> "idx13_right_arm_joint2" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 -1.5708"]
+"idx13_right_arm_joint2" -> "arm_right_link2"
+"arm_right_link2" -> "idx14_right_arm_joint3" [label="xyz: 0 -0.305 0 \nrpy: 0 -1.5708 1.5708"]
+"idx14_right_arm_joint3" -> "arm_right_link3"
+"arm_right_link3" -> "idx15_right_arm_joint4" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 3.14159"]
+"idx15_right_arm_joint4" -> "arm_right_link4"
+"arm_right_link4" -> "idx16_right_arm_joint5" [label="xyz: 0 -0.1975 0 \nrpy: -1.5708 -0 -3.14159"]
+"idx16_right_arm_joint5" -> "arm_right_link5"
+"arm_right_link5" -> "idx17_right_arm_joint6" [label="xyz: 0 0 0 \nrpy: -1.5708 -0 0"]
+"idx17_right_arm_joint6" -> "arm_right_link6"
+"arm_right_link6" -> "idx18_right_arm_joint7" [label="xyz: 0 -0.1805 0 \nrpy: 1.5708 -0 0"]
+"idx18_right_arm_joint7" -> "arm_right_link7"
+"arm_right_link7" -> "right_hand_joint" [label="xyz: 0 0 0 \nrpy: 0 -0 0.5236"]
+"right_hand_joint" -> "hand_right_base_link"
+}

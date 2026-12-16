@@ -5,7 +5,7 @@
     "markdown.validate.enabled": true,
 
     "terminal.integrated.env.linux": {
-    "PYTHONPATH": "${workspaceFolder}:${workspaceFolder}/myenv/lib/python3.12/site-packages:${env:PYTHONPATH}"
+    "PYTHONPATH": "${workspaceFolder}:${workspaceFolder}/rosenv/lib/python3.10/site-packages:${env:PYTHONPATH}"
     },
 
     "terminal.integrated.profiles.linux": {
@@ -21,6 +21,8 @@
             ]
         }
     },
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "python-envs.defaultPackageManager": "ms-python.python:pip",
     "terminal.integrated.defaultProfile.linux": "activate-pyenv"
     
 

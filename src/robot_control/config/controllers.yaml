@@ -1,0 +1,80 @@
+# ros2_control 配置
+#
+# 两个控制器默认由 robot.launch.py 启动：
+#   joint_state_broadcaster       发布 /joint_states（RViz 的 TF 靠它）
+#   forward_position_controller   接收 /forward_position_controller/commands
+#
+# joint_trajectory_controller 也在此定义，默认不启动。需要时手动：
+#   ros2 run controller_manager spawner joint_trajectory_controller
+# 它的 joints 顺序与 forward_position_controller 必须一致。
+
+controller_manager:
+  ros__parameters:
+    # 控制循环频率，必须 >= 控制器期望频率
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    forward_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+forward_position_controller:
+  ros__parameters:
+    interface_name: position
+    # 顺序必须与 robot_control/joint_defs.py 里的 CMD_JOINTS 一致
+    joints:
+      - idx01_waist_lift_joint
+      - idx02_waist_pitch_joint
+      - idx03_head_yaw_joint
+      - idx04_head_pitch_joint
+      - idx05_left_arm_joint1
+      - idx06_left_arm_joint2
+      - idx07_left_arm_joint3
+      - idx08_left_arm_joint4
+      - idx09_left_arm_joint5
+      - idx10_left_arm_joint6
+      - idx11_left_arm_joint7
+      - idx12_right_arm_joint1
+      - idx13_right_arm_joint2
+      - idx14_right_arm_joint3
+      - idx15_right_arm_joint4
+      - idx16_right_arm_joint5
+      - idx17_right_arm_joint6
+      - idx18_right_arm_joint7
+      # 手指（夹爪母关节），其余夹爪关节是 URDF 里的 <mimic>
+      - left_robotiq_finger_joint
+      - right_robotiq_finger_joint
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - idx01_waist_lift_joint
+      - idx02_waist_pitch_joint
+      - idx03_head_yaw_joint
+      - idx04_head_pitch_joint
+      - idx05_left_arm_joint1
+      - idx06_left_arm_joint2
+      - idx07_left_arm_joint3
+      - idx08_left_arm_joint4
+      - idx09_left_arm_joint5
+      - idx10_left_arm_joint6
+      - idx11_left_arm_joint7
+      - idx12_right_arm_joint1
+      - idx13_right_arm_joint2
+      - idx14_right_arm_joint3
+      - idx15_right_arm_joint4
+      - idx16_right_arm_joint5
+      - idx17_right_arm_joint6
+      - idx18_right_arm_joint7
+      - left_robotiq_finger_joint
+      - right_robotiq_finger_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: false

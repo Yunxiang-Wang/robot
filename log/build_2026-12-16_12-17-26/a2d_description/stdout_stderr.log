@@ -1,0 +1,82 @@
+running develop
+running egg_info
+creating a2d_description.egg-info
+writing a2d_description.egg-info/PKG-INFO
+writing dependency_links to a2d_description.egg-info/dependency_links.txt
+writing requirements to a2d_description.egg-info/requires.txt
+writing top-level names to a2d_description.egg-info/top_level.txt
+writing manifest file 'a2d_description.egg-info/SOURCES.txt'
+reading manifest file 'a2d_description.egg-info/SOURCES.txt'
+writing manifest file 'a2d_description.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/wyx/robot/install/a2d_description/lib/python3.10/site-packages/a2d-description.egg-link (link to .)
+
+Installed /home/wyx/robot/build/a2d_description
+running symlink_data
+creating /home/wyx/robot/install/a2d_description/share/ament_index
+creating /home/wyx/robot/install/a2d_description/share/ament_index/resource_index
+creating /home/wyx/robot/install/a2d_description/share/ament_index/resource_index/packages
+symbolically linking /home/wyx/robot/build/a2d_description/resource/a2d_description -> /home/wyx/robot/install/a2d_description/share/ament_index/resource_index/packages
+symbolically linking /home/wyx/robot/build/a2d_description/package.xml -> /home/wyx/robot/install/a2d_description/share/a2d_description
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/urdf
+symbolically linking /home/wyx/robot/build/a2d_description/urdf/A2D.urdf -> /home/wyx/robot/install/a2d_description/share/a2d_description/urdf
+symbolically linking /home/wyx/robot/build/a2d_description/urdf/A2D.srdf -> /home/wyx/robot/install/a2d_description/share/a2d_description/urdf
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/launch
+symbolically linking /home/wyx/robot/build/a2d_description/launch/display.launch.py -> /home/wyx/robot/install/a2d_description/share/a2d_description/launch
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/rviz
+symbolically linking /home/wyx/robot/build/a2d_description/rviz/a2d.rviz -> /home/wyx/robot/install/a2d_description/share/a2d_description/rviz
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/worlds
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link6.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link7.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/head_yaw_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link2.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link1.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link6.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/hand_left_base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/hand_right_base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/waist_lift_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/head_pitch_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link1.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link5.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link3.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link3.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_base_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/waist_pitch_link.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link4.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link4.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link2.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_right_link5.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/arm_left_link7.STL -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/SOURCE_LICENSE -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/SOURCE_package.xml -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/SOURCE_README.md -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_knuckle.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_pad.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_gripper_coupling.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_knuckle.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_finger.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_finger.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/visual
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_knuckle.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_base_link.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_knuckle.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_finger.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_finger.dae -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/collision/robotiq_arg2f_base_link.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/robotiq_2f_85/collision
+creating /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_collision_robotiq_arg2f_85_outer_knuckle.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_visual_robotiq_arg2f_85_outer_knuckle.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_visual_robotiq_arg2f_85_base_link.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_visual_robotiq_arg2f_85_inner_finger.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_visual_robotiq_arg2f_85_outer_finger.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_visual_robotiq_arg2f_85_inner_knuckle.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_collision_robotiq_arg2f_85_inner_knuckle.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_collision_robotiq_arg2f_85_outer_finger.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted
+symbolically linking /home/wyx/robot/build/a2d_description/meshes/mujoco_converted/meshes_robotiq_2f_85_collision_robotiq_arg2f_85_inner_finger.stl -> /home/wyx/robot/install/a2d_description/share/a2d_description/meshes/mujoco_converted

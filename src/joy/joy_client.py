@@ -2,17 +2,17 @@
 本机运行客户端，websockets传给wsl
 '''
 import pygame
-import attrs
+from dataclasses import dataclass
 import asyncio
 import json
 import websockets
 
-@attrs.define(slots=False, auto_attribs=False)
+@dataclass
 class JoyConfig:
-    joy_index = attrs.field(default=0)
-    send_hz = attrs.field(default=50)  
-    ws_host = attrs.field(default="172.31.190.139")  # 改成你的 WSL IP
-    ws_port = attrs.field(default=8765)
+    joy_index: int = 0
+    send_hz: int = 50
+    ws_host: str = "172.31.190.139"  # 改成你的 WSL IP
+    ws_port: int = 8765
 
 joy_config = JoyConfig()
 

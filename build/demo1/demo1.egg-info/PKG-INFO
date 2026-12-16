@@ -5,4 +5,6 @@ Summary: TODO: Package description
 Maintainer: wyx
 Maintainer-email: 82608711@qq.com
 License: TODO: License declaration
+Requires-Dist: setuptools
 Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
