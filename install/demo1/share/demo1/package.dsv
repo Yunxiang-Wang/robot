@@ -1,9 +1,0 @@
-source;share/demo1/hook/pythonpath.ps1
-source;share/demo1/hook/pythonpath.dsv
-source;share/demo1/hook/pythonpath.sh
-source;share/demo1/hook/ament_prefix_path.ps1
-source;share/demo1/hook/ament_prefix_path.dsv
-source;share/demo1/hook/ament_prefix_path.sh
-source;../../build/demo1/share/demo1/hook/pythonpath_develop.ps1
-source;../../build/demo1/share/demo1/hook/pythonpath_develop.dsv
-source;../../build/demo1/share/demo1/hook/pythonpath_develop.sh

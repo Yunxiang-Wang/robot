@@ -1,9 +1,0 @@
-source;share/a2d_description/hook/pythonpath.ps1
-source;share/a2d_description/hook/pythonpath.dsv
-source;share/a2d_description/hook/pythonpath.sh
-source;share/a2d_description/hook/ament_prefix_path.ps1
-source;share/a2d_description/hook/ament_prefix_path.dsv
-source;share/a2d_description/hook/ament_prefix_path.sh
-source;../../build/a2d_description/share/a2d_description/hook/pythonpath_develop.ps1
-source;../../build/a2d_description/share/a2d_description/hook/pythonpath_develop.dsv
-source;../../build/a2d_description/share/a2d_description/hook/pythonpath_develop.sh

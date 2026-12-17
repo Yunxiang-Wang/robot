@@ -1,3 +1,0 @@
-[console_scripts]
-read_node = JoyRead.read_joy:main
-

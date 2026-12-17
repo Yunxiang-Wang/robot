@@ -1,1 +1,0 @@
-/home/wyx/robot/src/a2d_description/launch/display.launch.py

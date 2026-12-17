@@ -1,1 +1,0 @@
-/home/wyx/robot/src/JoyRead/setup.py

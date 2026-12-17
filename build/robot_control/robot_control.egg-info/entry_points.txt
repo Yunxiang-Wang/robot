@@ -1,8 +1,0 @@
-[console_scripts]
-encoder_bridge = robot_control.encoder_bridge:main
-ik_slove = robot_control.ik_slove:main
-ik_teleop = robot_control.ik_teleop:main
-joint_cmd_adapter = robot_control.joint_cmd_adapter:main
-joy_teleop = robot_control.joy_teleop:main
-sim_encoder = robot_control.sim_encoder:main
-

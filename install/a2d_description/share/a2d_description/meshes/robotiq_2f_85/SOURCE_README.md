@@ -1,1 +1,0 @@
-/home/wyx/robot/build/a2d_description/meshes/robotiq_2f_85/SOURCE_README.md

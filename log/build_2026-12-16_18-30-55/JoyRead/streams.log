@@ -1,7 +1,0 @@
-[1.282s] Invoking command in '/home/wyx/robot/build/JoyRead': PYTHONPATH=/home/wyx/robot/build/JoyRead/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/JoyRead/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/JoyRead/build --no-deps symlink_data
-[1.611s] running develop
-[1.849s] running egg_info
-[1.852s] writing manifest file 'JoyRead.egg-info/SOURCES.txt'
-[1.895s] running build_ext
-[1.896s] running symlink_data
-[1.934s] Invoked command in '/home/wyx/robot/build/JoyRead' returned '0': PYTHONPATH=/home/wyx/robot/build/JoyRead/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/wyx/robot/install/JoyRead/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/wyx/robot/build/JoyRead/build --no-deps symlink_data
