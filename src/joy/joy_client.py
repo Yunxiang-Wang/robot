@@ -11,7 +11,7 @@ import websockets
 class JoyConfig:
     joy_index: int = 0
     send_hz: int = 50
-    ws_host: str = "172.31.190.139"  # 改成你的 WSL IP
+    ws_host: str = "172.30.2.0"  # 改成你的 WSL IP
     ws_port: int = 8765
 
 joy_config = JoyConfig()
@@ -38,6 +38,7 @@ async def joy_send_loop():
                 print("连接成功")
                 while True:
                     pygame.event.pump()
+                    hat_x, hat_y = joy.get_hat(0) if joy.get_numhats() > 0 else (0, 0)
                     data = {
                         "left_col": -round(joy.get_axis(1), 3),
                         "left_line": round(joy.get_axis(0), 3),
@@ -51,6 +52,16 @@ async def joy_send_loop():
                         "R1": joy.get_button(5),
                         "L2": 0 if round(joy.get_axis(4), 3) < 0.8 else 1,
                         "R2": 0 if round(joy.get_axis(5), 3) < 0.8 else 1,
+                        "UP": 1 if hat_y == 1 else 0,
+                        "DOWN": 1 if hat_y == -1 else 0,
+                        "LEFT": 1 if hat_x == -1 else 0,
+                        "RIGHT": 1 if hat_x == 1 else 0,
+                        "SELECT":joy.get_button(6),
+                        "START":joy.get_button(7),
+                        "LEFT_AXES":joy.get_button(8),
+                        "RIGHT_AXES":joy.get_button(9),
+
+
                     }
                     await websocket.send(json.dumps(data))
                     await asyncio.sleep(1.0 / joy_config.send_hz)

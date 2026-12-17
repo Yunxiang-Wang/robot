@@ -1,1 +1,4 @@
 rosenv/
+build/
+install/
+log/

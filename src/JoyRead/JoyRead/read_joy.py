@@ -36,6 +36,10 @@ def json_to_joy(json_str):
         int(d.get("DOWN", 0)),
         int(d.get("LEFT", 0)),
         int(d.get("RIGHT", 0)),
+        int(d.get("SELECT", 0)),
+        int(d.get("START", 0)),
+        int(d.get("LEFT_AXES", 0)),
+        int(d.get("RIGHT_AXES", 0)),
     ]
     return msg
 

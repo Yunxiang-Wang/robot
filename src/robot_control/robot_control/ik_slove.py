@@ -252,12 +252,15 @@ class IkSolve(Node):
         seed.update(self._solutions)
 
         try:
+            # 末端位姿参考系固定夹爪关节为 0，与 ik_teleop 计算目标位姿时的
+            # FK 保持一致；否则夹爪开合会改变末端 link 姿态，导致手臂关节
+            # 为了“补偿”夹爪转动而突然跳变。
             if arm == "left":
                 use_waist = bool(self._param.get("ik_left_use_waist", True))
                 solution = self._ik.inverse_left_arm(
                     pose,
                     initial_position=seed,
-                    gripper_joint=self._current_gripper(LEFT_FINGER),
+                    gripper_joint=0.0,
                     waist_lift=waist_lift,
                     waist_pitch=waist_pitch,
                     orientation_mode=orientation_mode,
@@ -271,7 +274,7 @@ class IkSolve(Node):
                 solution = self._ik.inverse_right_arm(
                     pose,
                     initial_position=seed,
-                    gripper_joint=self._current_gripper(RIGHT_FINGER),
+                    gripper_joint=0.0,
                     locked_values=locked_values,
                     waist_lift=waist_lift,
                     waist_pitch=waist_pitch,
@@ -283,9 +286,6 @@ class IkSolve(Node):
 
         self._solutions.update(solution)
         self._publish_command()
-
-    def _current_gripper(self, name: str) -> float:
-        return float(self._gripper.get(name, self._state.get(name, 0.0)))
 
     def _publish_command(self, overrides: dict[str, float] | None = None):
         # 与 joy_teleop 一样发布全部 CMD_JOINTS，避免 adapter 对缺失关节补 0 造成跳变

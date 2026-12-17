@@ -6,19 +6,22 @@
         left_col / left_line    左臂前进后退 / 左右
         right_col / right_line  右臂前进后退 / 左右
 
-    位置按键：
+    模式切换：
+        SELECT                  单击在位置模式 / 姿态模式之间切换（左右臂同步）
+
+    位置模式按键：
         UP / DOWN               左臂上升 / 下降
         Y / A                   右臂上升 / 下降
 
-    夹爪：
+    夹爪（位置模式）：
         L2                      按住左夹爪慢慢闭合，松开慢慢打开
         R2                      按住右夹爪慢慢闭合，松开慢慢打开
 
-    姿态（双击 L1/L2 切换左臂姿态模式；双击 R1/R2 切换右臂姿态模式）：
-        左臂姿态模式：UP/DOWN 俯仰，LEFT/RIGHT 偏航，L1/L2 翻滚
-        右臂姿态模式：Y/A 俯仰，X/B 偏航，R1/R2 翻滚
+    姿态模式按键：
+        左臂：UP/DOWN 俯仰，LEFT/RIGHT 偏航，L1/L2 翻滚
+        右臂：Y/A 俯仰，X/B 偏航，R1/R2 翻滚
 
-    注意：进入姿态模式后，对应按键不再控制位置/夹爪，需再次双击退出。
+    注意：姿态模式下 L2/R2 用于翻滚，不再驱动夹爪。
 
 数据流：
     read_joy(JoyRead) --/joy--> ik_teleop
@@ -69,6 +72,10 @@ BUTTON = {
     "DOWN": 9,
     "LEFT": 10,
     "RIGHT": 11,
+    "SELECT":12,
+    "START":13,
+    "LEFT_AXES":14,
+    "RIGHT_AXES":15,
 }
 
 LEFT_FINGER = "left_robotiq_finger_joint"
@@ -110,15 +117,9 @@ class IkTeleop(Node):
                     "initial_joints 不是合法的 JSON 关节位置字典，已忽略"
                 )
 
-        # 姿态模式开关（双击切换）
+        # 姿态模式开关（SELECT 单击在位置模式 / 姿态模式间切换）
         self._left_rot_mode = False
         self._right_rot_mode = False
-        self._last_press: dict[str, float] = {
-            "L1": -1e9,
-            "L2": -1e9,
-            "R1": -1e9,
-            "R2": -1e9,
-        }
 
         self._prev_buttons = [0] * len(BUTTON)
         self._last_t = self._now()
@@ -171,12 +172,26 @@ class IkTeleop(Node):
     def _now(self) -> float:
         return self.get_clock().now().nanoseconds * 1e-9
 
+    @staticmethod
+    def _locked_finger_state(values: dict[str, float]) -> dict[str, float]:
+        """计算末端位姿时把夹爪关节固定为 0。
+
+        IK 链的末端 link 是随 *_robotiq_finger_joint 转动的指节。若把实际
+        夹爪角度代入 FK，夹爪一开合目标位姿就会跟着变；而 IK 求解时又用
+        实际夹爪角，两边不一致会迫使手臂关节大幅补偿，表现为关节突变。
+        """
+        reference = dict(values)
+        reference[LEFT_FINGER] = 0.0
+        reference[RIGHT_FINGER] = 0.0
+        return reference
+
     def _init_from_preset(self, preset: dict[str, float]):
         """用启动初始姿态初始化末端位姿和夹爪目标。"""
-        if all(name in preset for name in (*WAIST_JOINTS, *LEFT_ARM_JOINTS)):
-            self._left_pose = self._ik.forward_left(preset)
-        if all(name in preset for name in (*WAIST_JOINTS, *RIGHT_ARM_JOINTS)):
-            self._right_pose = self._ik.forward_right(preset)
+        reference = self._locked_finger_state(preset)
+        if all(name in reference for name in (*WAIST_JOINTS, *LEFT_ARM_JOINTS)):
+            self._left_pose = self._ik.forward_left(reference)
+        if all(name in reference for name in (*WAIST_JOINTS, *RIGHT_ARM_JOINTS)):
+            self._right_pose = self._ik.forward_right(reference)
         if all(name in preset for name in (LEFT_FINGER, RIGHT_FINGER)):
             self._gripper_targets[LEFT_FINGER] = preset[LEFT_FINGER]
             self._gripper_targets[RIGHT_FINGER] = preset[RIGHT_FINGER]
@@ -188,14 +203,20 @@ class IkTeleop(Node):
         for name, value in zip(msg.name, msg.position):
             self._state[name] = float(value)
 
-        if self._left_pose is None and all(
-            name in self._state for name in (*WAIST_JOINTS, *LEFT_ARM_JOINTS)
+        if (
+            self._left_pose is None
+            and all(name in self._state for name in (*WAIST_JOINTS, *LEFT_ARM_JOINTS))
         ):
-            self._left_pose = self._ik.forward_left(self._state)
-        if self._right_pose is None and all(
-            name in self._state for name in (*WAIST_JOINTS, *RIGHT_ARM_JOINTS)
+            self._left_pose = self._ik.forward_left(
+                self._locked_finger_state(self._state)
+            )
+        if (
+            self._right_pose is None
+            and all(name in self._state for name in (*WAIST_JOINTS, *RIGHT_ARM_JOINTS))
         ):
-            self._right_pose = self._ik.forward_right(self._state)
+            self._right_pose = self._ik.forward_right(
+                self._locked_finger_state(self._state)
+            )
 
         if not self._gripper_ready and all(
             name in self._state for name in (LEFT_FINGER, RIGHT_FINGER)
@@ -225,24 +246,14 @@ class IkTeleop(Node):
             idx = BUTTON[name]
             return bool(buttons[idx]) and not bool(self._prev_buttons[idx])
 
-        # 双击 L1/L2 切换左臂姿态模式，双击 R1/R2 切换右臂姿态模式
-        for name in ("L1", "L2", "R1", "R2"):
-            if not pressed(name):
-                continue
-            if now - self._last_press[name] <= self._param["ik_double_click_time"]:
-                if name in ("L1", "L2"):
-                    self._left_rot_mode = not self._left_rot_mode
-                    self.get_logger().info(
-                        f"左臂姿态模式: {'开' if self._left_rot_mode else '关'}"
-                    )
-                else:
-                    self._right_rot_mode = not self._right_rot_mode
-                    self.get_logger().info(
-                        f"右臂姿态模式: {'开' if self._right_rot_mode else '关'}"
-                    )
-                self._last_press[name] = -1e9
-            else:
-                self._last_press[name] = now
+        # SELECT 单击切换位置模式 / 姿态模式（左右臂同步切换）
+        if pressed("SELECT"):
+            rot_mode = not (self._left_rot_mode or self._right_rot_mode)
+            self._left_rot_mode = rot_mode
+            self._right_rot_mode = rot_mode
+            self.get_logger().info(
+                f"姿态模式: {'开' if rot_mode else '关'}"
+            )
 
         trans = self._param["ik_trans_speed"] * dt
         z_step = self._param["ik_z_speed"] * dt
@@ -299,10 +310,15 @@ class IkTeleop(Node):
 
         gripper_changed = False
         if self._gripper_ready:
-            close_left = button("L2") and not self._left_rot_mode
-            close_right = button("R2") and not self._right_rot_mode
-            gripper_changed |= self._update_gripper(LEFT_FINGER, close_left, dt)
-            gripper_changed |= self._update_gripper(RIGHT_FINGER, close_right, dt)
+            # 姿态模式下 L2/R2 用于翻滚，不再驱动夹爪，保持当前夹爪目标
+            if not self._left_rot_mode:
+                gripper_changed |= self._update_gripper(
+                    LEFT_FINGER, button("L2"), dt
+                )
+            if not self._right_rot_mode:
+                gripper_changed |= self._update_gripper(
+                    RIGHT_FINGER, button("R2"), dt
+                )
 
         if left_changed:
             self.pub_left.publish(self._pose_msg(self._left_pose))

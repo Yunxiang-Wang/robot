@@ -122,7 +122,7 @@ def generate_launch_description():
                     'ik_sub_topic_right': '/end_pos_right',
                     'ik_gripper_topic': '/gripper_cmd',
                     'ik_trans_speed': 0.10 * speed,
-                    'ik_z_speed': 0.05 * d,
+                    'ik_z_speed': 0.05 * speed,
                     'ik_rot_speed': 0.60 * speed,
                     'ik_gripper_speed': 1.00 * speed,
                     'ik_axes_deadzone': 0.15,
